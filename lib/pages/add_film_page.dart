@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../controllers/film_controller.dart';
 
 class AddFilmPage extends StatelessWidget {
-  final FilmController controller;
+  AddFilmPage({super.key});
 
-  const AddFilmPage({super.key, required this.controller});
+ final FilmController controller = Get.put(FilmController());
 
   @override
   Widget build(BuildContext context) {

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-import 'package:latihan1_11pplg1/pages/add_Film_page.dart';
 import 'package:latihan1_11pplg1/routes/routes.dart';
 import '../controllers/film_controller.dart';
 import '../models/film_model.dart';

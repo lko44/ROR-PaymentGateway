@@ -3,14 +3,10 @@ import '../controllers/film_controller.dart';
 
 class EditFilmPage extends StatelessWidget {
   final String filmId;
-  final FilmController controller;
 
-  const EditFilmPage({
-    super.key,
-    required this.filmId,
-    required this.controller,
-  });
+  EditFilmPage({super.key, required this.filmId});
 
+  final FilmController controller = FilmController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,8 +30,7 @@ class EditFilmPage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () =>
-                  controller.updateFilm(context, filmId),
+              onPressed: () => controller.updateFilm(context, filmId),
               child: const Text('Update'),
             ),
           ],
