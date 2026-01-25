@@ -4,7 +4,7 @@ import 'package:uuid/uuid.dart';
 
 class MidtransProvider {
   static const String _serverKey =
-      "Mid-server-ZyYvVpBoK1CSIAyfbkcOCTTS";
+      "Isi dengan server key midtrans sandbox kamu";
 
   static const String _url =
       "https://app.sandbox.midtrans.com/snap/v1/transactions";
