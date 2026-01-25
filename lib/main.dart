@@ -5,6 +5,7 @@ import 'package:latihan1_11pplg1/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
 
   // ✅ Firebase init dengan FirebaseOptions
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

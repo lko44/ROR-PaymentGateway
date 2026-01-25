@@ -1,21 +1,28 @@
+import 'dart:convert';
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../models/film_model.dart';
-import 'package:latihan1_11pplg1/controllers/payment_controller.dart';
+import 'package:http/http.dart' as http;
+
+import 'package:latihan1_11pplg1/models/film_model.dart';
+
+import 'package:latihan1_11pplg1/controllers/bayar_controller.dart';
 
 class BayarPage extends StatelessWidget {
-  const BayarPage({super.key, });
+   BayarPage({super.key});
+final BayarController bayarController = Get.put(BayarController());
+ 
 
   @override
   Widget build(BuildContext context) {
-    
     final Film film = Get.arguments as Film;
+  
 
     return Scaffold(
       body: Stack(
         children: [
-          /// Background poster
+          /// BACKGROUND POSTER
           SizedBox(
             width: double.infinity,
             height: double.infinity,
@@ -25,7 +32,7 @@ class BayarPage extends StatelessWidget {
             ),
           ),
 
-          /// Blur effect
+          /// BLUR
           BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
             child: Container(
@@ -33,17 +40,18 @@ class BayarPage extends StatelessWidget {
             ),
           ),
 
-          /// Content
+          /// CONTENT
           SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /// AppBar custom
                 IconButton(
                   icon: const Icon(Icons.arrow_back, color: Colors.white),
                   onPressed: () => Get.back(),
                 ),
+
                 const Spacer(),
+
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
@@ -69,8 +77,6 @@ class BayarPage extends StatelessWidget {
 
                       Text(
                         film.description ?? '',
-                        
-                        
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(color: Colors.white70),
@@ -81,13 +87,10 @@ class BayarPage extends StatelessWidget {
                       _infoRow("Durasi", "${film.duration} menit"),
                       _infoRow("Penulis", film.author ?? "-"),
                       _infoRow("Harga", "Rp ${film.price}"),
-                      
-                      
-                      
 
                       const SizedBox(height: 20),
 
-                      /// Button Bayar
+                      /// 🔥 BUTTON BAYAR
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
@@ -103,12 +106,11 @@ class BayarPage extends StatelessWidget {
                             "Bayar Sekarang",
                             style: TextStyle(fontSize: 16),
                           ),
-                          onPressed: () {
-                            Get.snackbar(
-                              "Pembayaran",
-                              "Pembayaran ${film.title} berhasil",
-                              snackPosition: SnackPosition.BOTTOM,
+                          onPressed: () { bayarController.checkout(
+                              title: film.title,
+                              amount: film.price,
                             );
+                          
                           },
                         ),
                       ),

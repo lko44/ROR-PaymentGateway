@@ -1,24 +1,35 @@
 import 'package:get/get.dart';
-import 'package:flutter/material.dart';
-import '../models/film_model.dart';
+import 'package:latihan1_11pplg1/provider/midtran_provider.dart';
+import 'package:latihan1_11pplg1/service/payment_service.dart';
 
 class BayarController extends GetxController {
-  late Film film;
+  final MidtransProvider _midtransProvider = MidtransProvider();
+  final PaymentService _paymentService = PaymentService();
 
-  void setFilm(Film data) {
-    film = data;
-  }
+  var isPaying = false.obs;
 
-  void bayar(BuildContext context) {
-  
-    Get.snackbar(
-      "Pembayaran",
-      "Pembayaran film ${film.title} berhasil",
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.green,
-      colorText: Colors.white,
-    );
+  Future<void> checkout({
+    required String title,
+    required int amount,
+  }) async {
+    try {
+      isPaying.value = true;
 
-    
+      final snapToken = await _midtransProvider.fetchSnapToken(
+        title: title,
+        amount: amount,
+      );
+
+      if (snapToken == null) {
+        Get.snackbar("Error", "Gagal mendapatkan Snap Token");
+        return;
+      }
+
+      await _paymentService.startPayment(snapToken);
+    } catch (e) {
+      Get.snackbar("Payment Error", e.toString());
+    } finally {
+      isPaying.value = false;
+    }
   }
 }

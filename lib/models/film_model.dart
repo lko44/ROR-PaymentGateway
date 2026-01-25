@@ -14,7 +14,7 @@ class Film {
     required this.duration,
     required this.description,
     required this.author,
-    this.price = 10000,
+    required this.price,
   });
 
   factory Film.fromFirestore(String id, Map<String, dynamic> data) {

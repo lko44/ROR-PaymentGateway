@@ -6,10 +6,13 @@ import 'package:latihan1_11pplg1/bindings/schedule_binding.dart';
 import 'package:latihan1_11pplg1/pages/add_film_page.dart';
 import 'package:latihan1_11pplg1/pages/add_schedule_page.dart';
 import 'package:latihan1_11pplg1/pages/film_page.dart';
+
 import 'package:latihan1_11pplg1/pages/test_schedule_page.dart';
 import 'package:latihan1_11pplg1/routes/routes.dart';
 import 'package:latihan1_11pplg1/pages/bayar_page.dart';
 import 'package:latihan1_11pplg1/bindings/bayar_binding.dart';
+import 'package:latihan1_11pplg1/bindings/payment_binding.dart';
+
 
 class AppPages {
   //list / Array yang isinys kumpulan pages/ui kita
@@ -36,7 +39,7 @@ class AppPages {
     GetPage(
       name: AppRoutes.bayarpage,
       page: () => BayarPage(),
-      binding: BayarBinding(),
+      // binding: BayarBinding(),
     ),
   ];
 }
