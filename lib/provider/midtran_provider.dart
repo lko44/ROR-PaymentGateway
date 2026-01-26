@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:uuid/uuid.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class MidtransProvider {
-  static const String _serverKey =
-      "Isi dengan server key midtrans sandbox kamu";
+  final String serverKey = dotenv.env['MIDTRANS_SERVER_KEY'] ?? '';
 
   static const String _url =
       "https://app.sandbox.midtrans.com/snap/v1/transactions";
@@ -38,7 +38,7 @@ class MidtransProvider {
       Uri.parse(_url),
       headers: {
         "Authorization":
-            "Basic ${base64Encode(utf8.encode("$_serverKey:"))}",
+            "Basic ${base64Encode(utf8.encode("$serverKey:"))}",
         "Content-Type": "application/json",
       },
       body: jsonEncode(body),

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart';
 import 'package:shelf_router/shelf_router.dart';
@@ -16,7 +17,7 @@ void main() async {
 
     final payload = jsonDecode(body);
 
-    const serverKey = 'Isi dengan server key midtrans sandbox kamu';
+    final String serverKey = dotenv.env['MIDTRANS_SERVER_KEY'] ?? '';
     final auth =
         'Basic ${base64.encode(utf8.encode('$serverKey:'))}';
 
