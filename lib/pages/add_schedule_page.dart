@@ -1,61 +1,67 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:latihan1_11pplg1/controllers/schedule_controller.dart';
-import 'package:latihan1_11pplg1/models/film_model.dart';
+import '../controllers/schedule_controller.dart';
+import '../models/film_model.dart';
 
 class AddSchedulePage extends StatelessWidget {
-  AddSchedulePage({super.key, required String filmId, required String filmTitle});
+  AddSchedulePage({
+    super.key,
+    required String filmId,
+    required String filmTitle,
+  });
 
-  final controller = Get.put(ScheduleController());
-  
-  String get filmId => controller.selectedFilmId.value;
+  final controller = Get.find<ScheduleController>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Tambah Jadwal")),
+      appBar: AppBar(title: const Text("Tambah Jadwal Tayang")),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
-            /// 🔥 DROPDOWN FILM
+            const Text("Pilih Film", style: TextStyle(color: Colors.white70)),
+            const SizedBox(height: 10),
             StreamBuilder<List<Film>>(
               stream: controller.films,
               builder: (context, snapshot) {
-                if (!snapshot.hasData) {
-                  return const CircularProgressIndicator();
-                }
-
-                return Obx(() => DropdownButtonFormField<String>(
-                  value: controller.selectedFilmId.value.isEmpty
-                      ? null
-                      : controller.selectedFilmId.value,
-                  items: snapshot.data!
-                      .map((film) => DropdownMenuItem(
-                            value: film.id,
-                            child: Text(film.title),
-                          ))
-                      .toList(),
-                  onChanged: (v) {
-                    final film = snapshot.data!
-                        .firstWhere((f) => f.id == v);
-                    controller.selectedFilmId.value = film.id;
-                    controller.selectedFilmTitle.value = film.title;
-                  },
-                  decoration:
-                      const InputDecoration(labelText: "Pilih Film"),
-                ));
+                if (!snapshot.hasData) return const LinearProgressIndicator();
+                return Obx(
+                  () => DropdownButtonFormField<String>(
+                    dropdownColor: const Color(0xFF1E1E1E),
+                    value: controller.selectedFilmId.value.isEmpty
+                        ? null
+                        : controller.selectedFilmId.value,
+                    items: snapshot.data!
+                        .map(
+                          (f) => DropdownMenuItem(
+                            value: f.id,
+                            child: Text(f.title),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (v) => controller.selectedFilmId.value = v!,
+                    decoration: const InputDecoration(
+                      filled: true,
+                      fillColor: Color(0xFF1E1E1E),
+                    ),
+                  ),
+                );
               },
             ),
-
-            const SizedBox(height: 16),
-
-            /// TANGGAL & JAM
-            ElevatedButton(
-              child: const Text("Pilih Tanggal & Jam"),
-              onPressed: () async {
+            const SizedBox(height: 20),
+            ListTile(
+              tileColor: const Color(0xFF1E1E1E),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              leading: const Icon(
+                Icons.calendar_today,
+                color: Colors.blueAccent,
+              ),
+              title: const Text("Pilih Waktu Tayang"),
+              onTap: () async {
                 final date = await showDatePicker(
                   context: context,
                   firstDate: DateTime.now(),
@@ -63,51 +69,45 @@ class AddSchedulePage extends StatelessWidget {
                   initialDate: DateTime.now(),
                 );
                 if (date == null) return;
-
                 final time = await showTimePicker(
                   context: context,
                   initialTime: TimeOfDay.now(),
                 );
                 if (time == null) return;
-
-                controller.pickTime(DateTime(
-                  date.year,
-                  date.month,
-                  date.day,
-                  time.hour,
-                  time.minute,
-                ));
-              },
-            ),
-
-            const SizedBox(height: 16),
-
-            /// STUDIO
-            DropdownButtonFormField<String>(
-              items: ["Studio 1", "Studio 2"]
-                  .map((e) => DropdownMenuItem(
-                        value: e,
-                        child: Text(e),
-                      ))
-                  .toList(),
-              onChanged: (v) => controller.studioC.text = v!,
-              decoration:
-                  const InputDecoration(labelText: "Studio"),
-            ),
-
-            const SizedBox(height: 24),
-
-            /// SIMPAN
-            ElevatedButton(
-              onPressed: () {
-                if (controller.selectedFilmId.value.isEmpty) {
-                  Get.snackbar("Error", "Pilih film dulu");
-                  return;
-                }
-                controller.add(filmId, context
+                controller.pickTime(
+                  DateTime(
+                    date.year,
+                    date.month,
+                    date.day,
+                    time.hour,
+                    time.minute,
+                  ),
                 );
               },
-              child: const Text("Simpan Jadwal"),
+            ),
+            const SizedBox(height: 20),
+            DropdownButtonFormField<String>(
+              dropdownColor: const Color(0xFF1E1E1E),
+              items: [
+                "Studio 1",
+                "Studio 2",
+                "Studio 3",
+              ].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
+              onChanged: (v) => controller.studioC.text = v!,
+              decoration: const InputDecoration(
+                labelText: "Pilih Studio",
+                filled: true,
+                fillColor: Color(0xFF1E1E1E),
+              ),
+            ),
+            const Spacer(),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () =>
+                    controller.add(controller.selectedFilmId.value, context),
+                child: const Text("SIMPAN JADWAL"),
+              ),
             ),
           ],
         ),

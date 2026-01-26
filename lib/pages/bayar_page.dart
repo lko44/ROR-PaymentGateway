@@ -1,123 +1,86 @@
-import 'dart:convert';
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart' as http;
-
-import 'package:latihan1_11pplg1/models/film_model.dart';
-
-import 'package:latihan1_11pplg1/controllers/bayar_controller.dart';
+import '../models/film_model.dart';
+import '../controllers/bayar_controller.dart';
 
 class BayarPage extends StatelessWidget {
-   BayarPage({super.key});
-final BayarController bayarController = Get.put(BayarController());
- 
+  BayarPage({super.key});
+  final BayarController bayarController = Get.find<BayarController>();
 
   @override
   Widget build(BuildContext context) {
     final Film film = Get.arguments as Film;
-  
 
     return Scaffold(
-      body: Stack(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        title: const Text("Konfirmasi Pembayaran"),
+        backgroundColor: Colors.transparent,
+      ),
+      body: Column(
         children: [
-          /// BACKGROUND POSTER
-          SizedBox(
-            width: double.infinity,
-            height: double.infinity,
-            child: Image.network(
-              film.posterUrl,
-              fit: BoxFit.cover,
-            ),
-          ),
-
-          /// BLUR
-          BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+          Expanded(
             child: Container(
-              color: Colors.black.withOpacity(0.4),
-            ),
-          ),
-
-          /// CONTENT
-          SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.white),
-                  onPressed: () => Get.back(),
-                ),
-
-                const Spacer(),
-
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: const BoxDecoration(
-                    color: Colors.black87,
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(24),
+              margin: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E1E1E),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Column(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(15),
+                    child: Image.network(
+                      film.posterUrl,
+                      height: 200,
+                      fit: BoxFit.cover,
                     ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        film.title,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      const SizedBox(height: 8),
-
-                      Text(
-                        film.description ?? '',
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white70),
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      _infoRow("Durasi", "${film.duration} menit"),
-                      _infoRow("Penulis", film.author ?? "-"),
-                      _infoRow("Harga", "Rp ${film.price}"),
-
-                      const SizedBox(height: 20),
-
-                      /// 🔥 BUTTON BAYAR
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          icon: const Icon(Icons.payment),
-                          label: const Text(
-                            "Bayar Sekarang",
-                            style: TextStyle(fontSize: 16),
-                          ),
-                          onPressed: () { bayarController.checkout(
-                              title: film.title,
-                              amount: film.price,
-                            );
-                          
-                          },
-                        ),
-                      ),
-                    ],
+                  const SizedBox(height: 20),
+                  Text(
+                    film.title,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const Divider(color: Colors.white24, height: 30),
+                  _buildDetailRow("Harga Tiket", "Rp ${film.price}"),
+                  _buildDetailRow("Admin Fee", "Rp 2.000"),
+                  const Divider(color: Colors.white24),
+                  _buildDetailRow(
+                    "Total Bayar",
+                    "Rp ${film.price + 2000}",
+                    isTotal: true,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: SizedBox(
+              width: double.infinity,
+              height: 55,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-              ],
+                onPressed: () => bayarController.checkout(
+                  title: film.title,
+                  amount: film.price,
+                ),
+                child: const Text(
+                  "PROSES PEMBAYARAN",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
             ),
           ),
         ],
@@ -125,14 +88,28 @@ final BayarController bayarController = Get.put(BayarController());
     );
   }
 
-  Widget _infoRow(String label, String value) {
+  Widget _buildDetailRow(String label, String value, {bool isTotal = false}) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(color: Colors.white70)),
-          Text(value, style: const TextStyle(color: Colors.white)),
+          Text(
+            label,
+            style: TextStyle(
+              color: isTotal ? Colors.white : Colors.white70,
+              fontSize: isTotal ? 18 : 16,
+              fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
+          Text(
+            value,
+            style: TextStyle(
+              color: isTotal ? Colors.greenAccent : Colors.white,
+              fontSize: isTotal ? 18 : 16,
+              fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
         ],
       ),
     );
