@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.latihan1_11pplg1"
-        minSdk = 23
+        minSdk = flutter.minSdkVersion
         targetSdk = 33
         versionCode = 1
         versionName = "1.0"

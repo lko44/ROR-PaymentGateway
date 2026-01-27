@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Bioskop Dark Mode',
-      initialRoute: AppRoutes.film, // Halaman utama langsung ke Film Page
+      initialRoute: AppRoutes.navbar, // Halaman utama langsung ke Film Page
       getPages: AppPages.pages,
       // 🔥 TEMA DARK MODE SOLID (No Gradient)
       theme: ThemeData(

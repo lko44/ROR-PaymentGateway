@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:latihan1_11pplg1/pages/navbar_page.dart';
 import 'package:latihan1_11pplg1/routes/routes.dart';
 import 'package:latihan1_11pplg1/pages/film_page.dart';
 import 'package:latihan1_11pplg1/pages/add_film_page.dart';
@@ -29,6 +30,10 @@ class AppPages {
       name: AppRoutes.addSchedule,
       page: () => AddSchedulePage(filmId: '', filmTitle: ''),
       binding: ScheduleBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.navbar,
+      page: () => NavbarPage(),
     ),
     GetPage(name: AppRoutes.bayarpage, page: () => BayarPage()),
     GetPage(name: AppRoutes.profile, page: () => const ProfilePage()),

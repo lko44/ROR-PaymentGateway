@@ -5,4 +5,5 @@ class AppRoutes {
   static const addSchedule = "/addSchedule";
   static const bayarpage = "/bayarpage";
   static const profile = "/profile";
+  static const navbar = "/navbar";
 }

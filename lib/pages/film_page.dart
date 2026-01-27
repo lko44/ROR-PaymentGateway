@@ -81,25 +81,7 @@ class _TestFilmPageState extends State<TestFilmPage> {
       // Menampilkan body sesuai tab yang dipilih
       body: pages[_selectedIndex],
 
-      // 🔥 NAVIGASI BAWAH (Film & Profile)
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.movie),
-            label: 'Film',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profil',
-          ),
-        ],
-      ),
+      
     );
   }
 }
