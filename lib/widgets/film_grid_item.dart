@@ -80,6 +80,26 @@ class FilmGridItem extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(color: Colors.white),
                 ),
+                const Text(
+                  "Author:",
+                  style: TextStyle(color: Colors.white70),
+                ),
+                Text(
+                  film.author ?? "Tidak ada penulis",
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white),
+                ),
+                const Text(
+                  "Duration:",
+                  style: TextStyle(color: Colors.white70),
+                ),
+                Text(
+                  "${film.duration} menit",
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white),
+                ),
                 const Spacer(),
                 SizedBox(
                   width: double.infinity,

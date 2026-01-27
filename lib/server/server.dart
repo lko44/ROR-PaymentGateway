@@ -10,7 +10,7 @@ void main() async {
   final router = Router();
 
   router.post('/get-snap-token', (Request request) async {
-    print("🔥 REQUEST MASUK KE BACKEND");
+    print("🔥 REQUEST MASUK KE SERVER");
 
     final body = await request.readAsString();
     print("📥 BODY DARI FLUTTER: $body");

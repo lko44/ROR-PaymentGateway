@@ -18,10 +18,10 @@ class BayarPage extends StatelessWidget {
         title: const Text("Konfirmasi Pembayaran"),
         backgroundColor: Colors.transparent,
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: Container(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Container(
               margin: const EdgeInsets.all(20),
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -59,31 +59,31 @@ class BayarPage extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: SizedBox(
-              width: double.infinity,
-              height: 55,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
-                ),
-                onPressed: () => bayarController.checkout(
-                  title: film.title,
-                  amount: film.price,
-                ),
-                child: const Text(
-                  "PROSES PEMBAYARAN",
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  onPressed: () => bayarController.checkout(
+                    title: film.title,
+                    amount: film.price,
+                  ),
+                  child: const Text(
+                    "PROSES PEMBAYARAN",
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

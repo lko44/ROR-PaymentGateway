@@ -44,7 +44,7 @@ class FilmCard extends StatelessWidget {
             ),
             IconButton(
               icon: const Icon(Icons.delete, color: Colors.red),
-              onPressed: () => controller.deleteFilm(film.id),
+              onPressed: () => controller.deleteFilm(film),
             ),
           ],
         ),
